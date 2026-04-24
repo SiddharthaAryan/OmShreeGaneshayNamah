@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Narayana Health · Raipur-MMI · 5-Layer Strategy Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2A5B;
+    --navy-dark: #061B3D;
+    --blue: #1E4E8C;
+    --blue-light: #E8EEF7;
+    --red: #C8102E;
+    --red-deep: #8B0A1E;
+    --red-light: #FCE8EC;
+    --green: #2F7D5B;
+    --green-light: #E4F2EC;
+    --amber: #C4921A;
+    --amber-light: #FBF3DC;
+    --ink: #0E1726;
+    --muted: #6B7280;
+    --muted-2: #9AA3B2;
+    --line: #E5E7EB;
+    --line-soft: #F0F2F5;
+    --bg: #FAFAF7;
+    --white: #FFFFFF;
+    --serif: 'Fraunces', 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --shadow-sm: 0 1px 2px rgba(11, 42, 91, 0.06);
+    --shadow-md: 0 4px 16px rgba(11, 42, 91, 0.08);
+    --shadow-lg: 0 12px 40px rgba(11, 42, 91, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* ============ TOP NAV ============ */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 3px solid var(--red);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--red); color: var(--white);
+    display: grid; place-items: center;
+    font-family: var(--serif); font-weight: 700; font-size: 18px;
+  }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-name { font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: 0.3px; }
+  .brand-sub { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.7; margin-top: -2px; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.78);
+    text-decoration: none; font-size: 13px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 80px 60px 64px;
+    background: linear-gradient(180deg, var(--white) 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 8px; background: var(--red);
+  }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--red); font-weight: 600; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: 64px; line-height: 1.05;
+    font-weight: 600; letter-spacing: -1.5px;
+    color: var(--navy); max-width: 900px;
+  }
+  .hero h1 em {
+    font-style: italic; font-weight: 400; color: var(--red);
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--muted); max-width: 680px;
+    margin-top: 22px; line-height: 1.6;
+  }
+  .hero-stats {
+    display: flex; gap: 64px; margin-top: 48px; padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .hstat-num {
+    font-family: var(--serif); font-size: 36px;
+    font-weight: 600; color: var(--navy);
+  }
+  .hstat-num .unit { font-size: 18px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .hstat-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-top: 4px; }
+
+  /* ============ SECTIONS ============ */
+  .section {
+    padding: 80px 60px;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+  .section-head {
+    margin-bottom: 48px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 40px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: 42px;
+    font-weight: 600; color: var(--navy); letter-spacing: -0.8px;
+    line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--red); font-weight: 400; }
+  .section-kicker {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--red); font-weight: 600; margin-bottom: 14px;
+  }
+  .section-lede { max-width: 560px; color: var(--muted); font-size: 15px; }
+
+  /* ============ CONTROL PANEL ============ */
+  .control-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 32px 36px;
+    display: flex; gap: 40px; flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+    align-items: flex-end;
+  }
+  .control-group { display: flex; flex-direction: column; gap: 10px; }
+  .control-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+  }
+  .control-select {
+    font-family: var(--sans); font-size: 15px;
+    padding: 12px 40px 12px 16px;
+    border: 1.5px solid var(--navy);
+    background: var(--white) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%230B2A5B' stroke-width='1.5' fill='none'/></svg>") no-repeat right 14px center;
+    appearance: none; -webkit-appearance: none;
+    color: var(--ink); font-weight: 500;
+    min-width: 260px; cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .control-select:hover, .control-select:focus { border-color: var(--red); outline: none; }
+
+  /* Segmented control for metric */
+  .seg {
+    display: inline-flex; border: 1.5px solid var(--navy);
+    border-radius: 3px; overflow: hidden;
+  }
+  .seg-btn {
+    padding: 11px 22px; background: var(--white); color: var(--navy);
+    border: none; font-family: var(--sans); font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+    cursor: pointer; border-right: 1.5px solid var(--navy);
+    transition: background 0.15s, color 0.15s;
+  }
+  .seg-btn:last-child { border-right: none; }
+  .seg-btn.active { background: var(--navy); color: var(--white); }
+  .seg-btn:not(.active):hover { background: var(--blue-light); }
+
+  /* ============ DEPARTMENT SEGMENT DISPLAY ============ */
+  .seg-display-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  .quad-2x2 {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 44px 40px 60px 60px;
+    box-shadow: var(--shadow-sm);
+  }
+  .quad-2x2::before {
+    content: ""; position: absolute;
+    left: 50%; top: 44px; bottom: 60px; width: 1.5px;
+    background: var(--navy); opacity: 0.3;
+  }
+  .quad-2x2::after {
+    content: ""; position: absolute;
+    top: 50%; left: 60px; right: 40px; height: 1.5px;
+    background: var(--navy); opacity: 0.3;
+  }
+  .quad-cell {
+    position: absolute;
+    width: calc(50% - 50px); height: calc(50% - 52px);
+    padding: 16px 18px;
+    transition: all 0.3s;
+  }
+  .quad-cell.tl { top: 44px; left: 60px; background: var(--red-light); }
+  .quad-cell.tr { top: 44px; right: 40px; background: var(--green-light); }
+  .quad-cell.bl { bottom: 60px; left: 60px; background: var(--blue-light); }
+  .quad-cell.br { bottom: 60px; right: 40px; background: var(--red-light); }
+  .quad-cell.active {
+    box-shadow: 0 0 0 3px var(--red) inset, var(--shadow-md);
+    transform: scale(1.02);
+    z-index: 3;
+  }
+  .quad-cell-label {
+    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 700; color: var(--navy); margin-bottom: 6px;
+  }
+  .quad-cell.tr .quad-cell-label { color: var(--green); }
+  .quad-cell.tl .quad-cell-label, .quad-cell.br .quad-cell-label { color: var(--red-deep); }
+  .quad-cell-body {
+    font-family: var(--serif); font-size: 19px; font-weight: 500;
+    color: var(--navy); line-height: 1.2;
+  }
+  .quad-cell.active .quad-cell-body::after {
+    content: "▸ selected"; display: block;
+    font-family: var(--sans); font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--red); font-weight: 700;
+    margin-top: 12px;
+  }
+  .quad-axis-y {
+    position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; white-space: nowrap;
+  }
+  .quad-axis-x {
+    position: absolute; bottom: 20px; left: 60px; right: 40px;
+    text-align: center;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+  }
+  .quad-bubbles-layer {
+    position: absolute; inset: 44px 40px 60px 60px;
+    pointer-events: none;
+  }
+  .quad-bubble {
+    position: absolute; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .quad-bubble.selected {
+    box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--red), 0 8px 20px rgba(200, 16, 46, 0.4);
+    z-index: 5;
+  }
+  .quad-bubble-label {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 10px));
+    font-size: 11px; font-weight: 700;
+    color: var(--navy); white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Dept info panel */
+  .info-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+  }
+  .info-dept-name {
+    font-family: var(--serif); font-size: 48px; font-weight: 600;
+    color: var(--navy); letter-spacing: -1px; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .info-segment-badge {
+    display: inline-block;
+    padding: 8px 16px; border-radius: 2px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; margin: 16px 0 20px;
+    align-self: flex-start;
+  }
+  .badge-HVHC { background: var(--green); color: var(--white); }
+  .badge-LVHC { background: var(--red); color: var(--white); }
+  .badge-HVLC { background: var(--red-deep); color: var(--white); }
+  .badge-LVLC { background: var(--muted-2); color: var(--white); }
+  .info-metrics {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 0; border-top: 1px solid var(--line); padding-top: 24px;
+    margin-top: auto;
+  }
+  .info-metric { padding-right: 20px; border-right: 1px solid var(--line); }
+  .info-metric:last-child { border-right: none; padding-right: 0; padding-left: 20px; }
+  .info-metric:not(:first-child) { padding-left: 20px; }
+  .info-metric-val {
+    font-family: var(--serif); font-size: 32px; font-weight: 600;
+    color: var(--navy); line-height: 1;
+  }
+  .info-metric-lbl {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-top: 8px; font-weight: 600;
+  }
+  .info-directive {
+    background: var(--navy); color: var(--white);
+    padding: 24px 28px; margin-top: 32px;
+    border-left: 4px solid var(--red);
+  }
+  .info-directive-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red); font-weight: 700; margin-bottom: 10px;
+  }
+  .info-directive-body {
+    font-family: var(--serif); font-size: 20px; font-weight: 500;
+    line-height: 1.35; font-style: italic;
+  }
+
+  /* ============ DISTRICT RANKING ============ */
+  .ranking-head {
+    display: flex; gap: 32px; align-items: center; margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .ranking-label {
+    font-family: var(--serif); font-size: 22px; font-weight: 500;
+    color: var(--navy);
+  }
+  .ranking-label em { font-style: italic; color: var(--red); }
+  .ranking-grid {
+    display: grid; grid-template-columns: 1fr; gap: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  .ranking-row {
+    display: grid;
+    grid-template-columns: 70px 2fr 1fr 2.4fr 2fr;
+    padding: 16px 24px; gap: 24px;
+    align-items: center;
+    border-bottom: 1px solid var(--line-soft);
+    transition: background 0.2s;
+  }
+  .ranking-row:last-child { border-bottom: none; }
+  .ranking-row:hover { background: var(--bg); }
+  .ranking-row.header {
+    background: var(--navy); color: var(--white);
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; padding: 14px 24px;
+  }
+  .ranking-row.header:hover { background: var(--navy); }
+  .rank-pos {
+    font-family: var(--serif); font-size: 24px; font-weight: 600;
+    color: var(--navy); text-align: center;
+  }
+  .rank-pos.top3 { color: var(--red); }
+  .rank-district { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .rank-metric {
+    font-family: var(--serif); font-size: 22px; font-weight: 600;
+    color: var(--navy);
+  }
+  .rank-metric .sub { font-family: var(--sans); font-size: 11px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .rank-bar-wrap {
+    height: 10px; background: var(--line-soft); position: relative;
+    border-radius: 1px;
+  }
+  .rank-bar {
+    position: absolute; top: 0; left: 0; bottom: 0;
+    background: var(--navy);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .rank-bar.top3 { background: var(--red); }
+  .split-bar {
+    display: flex; height: 24px; border-radius: 1px; overflow: hidden;
+    font-size: 10px; color: var(--white); font-weight: 600;
+  }
+  .split-cash { background: var(--red); display: flex; align-items: center; justify-content: center; }
+  .split-sponsor { background: var(--blue); display: flex; align-items: center; justify-content: center; }
+  .split-na { background: var(--line); color: var(--muted); display: flex; align-items: center; justify-content: center; width: 100%; font-size: 10px; font-weight: 600; }
+
+  /* ============ BIG PICTURE ============ */
+  .bigpic-controls {
+    display: flex; gap: 24px; margin-bottom: 32px;
+    flex-wrap: wrap; align-items: flex-end;
+  }
+  .bigpic-mode {
+    display: inline-flex; border: 1.5px solid var(--navy);
+    border-radius: 3px; overflow: hidden;
+  }
+  .mode-btn {
+    padding: 11px 22px; background: var(--white); color: var(--navy);
+    border: none; font-family: var(--sans); font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+    cursor: pointer; border-right: 1.5px solid var(--navy);
+    transition: background 0.15s, color 0.15s;
+  }
+  .mode-btn:last-child { border-right: none; }
+  .mode-btn.active { background: var(--red); color: var(--white); }
+
+  .bigpic-chart-wrap {
+    background: var(--white); border: 1px solid var(--line);
+    padding: 40px; box-shadow: var(--shadow-sm);
+    min-height: 600px;
+  }
+  .bigpic-chart {
+    position: relative; width: 100%; height: 620px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .bp-quad-bg-fill {
+    position: absolute;
+    width: 50%; height: 50%;
+  }
+  .bp-quad-bg-fill.tl { top: 0; left: 0; background: rgba(200, 16, 46, 0.06); }
+  .bp-quad-bg-fill.tr { top: 0; right: 0; background: rgba(47, 125, 91, 0.08); }
+  .bp-quad-bg-fill.bl { bottom: 0; left: 0; background: rgba(30, 78, 140, 0.04); }
+  .bp-quad-bg-fill.br { bottom: 0; right: 0; background: rgba(139, 10, 30, 0.07); }
+  .bp-quad-bg {
+    position: absolute;
+  }
+  .bp-quad-label {
+    position: absolute;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    font-weight: 700;
+    padding: 6px 12px;
+  }
+  .bp-quad-label.tl { top: 16px; left: 20px; color: var(--red-deep); }
+  .bp-quad-label.tr { top: 16px; right: 20px; color: var(--green); }
+  .bp-quad-label.bl { bottom: 16px; left: 20px; color: var(--navy); }
+  .bp-quad-label.br { bottom: 16px; right: 20px; color: var(--red-deep); }
+  .bp-threshold-line {
+    position: absolute; background: var(--navy);
+    opacity: 0.4;
+  }
+  .bp-threshold-line.vert { width: 1.5px; top: 0; bottom: 0; }
+  .bp-threshold-line.horz { height: 1.5px; left: 0; right: 0; }
+  .bp-dot {
+    position: absolute; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+  .bp-dot:hover { transform: translate(-50%, -50%) scale(1.15); z-index: 10; }
+  .bp-dot-label {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 6px));
+    font-size: 11px; font-weight: 600;
+    color: var(--navy); white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 1px 3px var(--white), 0 0 4px var(--white);
+  }
+  .bp-axis-x {
+    position: absolute; bottom: -30px; left: 0; right: 0;
+    text-align: center;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+  }
+  .bp-axis-y {
+    position: absolute; left: -50px; top: 50%;
+    transform: translateY(-50%) rotate(-90deg); transform-origin: center;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+    white-space: nowrap;
+  }
+  .bp-tick {
+    position: absolute;
+    font-size: 10px; color: var(--muted);
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: absolute;
+    background: var(--navy); color: var(--white);
+    padding: 12px 16px;
+    font-size: 12px; line-height: 1.5;
+    pointer-events: none; opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 50;
+    box-shadow: var(--shadow-lg);
+    max-width: 240px;
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip-name { font-family: var(--serif); font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .tooltip-row { display: flex; justify-content: space-between; gap: 16px; font-size: 11px; }
+  .tooltip-row span:first-child { opacity: 0.65; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ============ PATIENT JOURNEY ============ */
+  .journey-section {
+    background: var(--navy);
+    color: var(--white);
+    padding: 80px 60px;
+    margin-top: 40px;
+  }
+  .journey-wrap { max-width: 1500px; margin: 0 auto; }
+  .journey-section .section-title { color: var(--white); }
+  .journey-section .section-kicker { color: var(--red); }
+  .journey-section .section-lede { color: rgba(255,255,255,0.7); }
+  .journey-section .section-head { border-bottom-color: rgba(255,255,255,0.15); }
+
+  .funnel-track {
+    display: grid; grid-template-columns: 2fr 1fr;
+    gap: 48px;
+    margin-top: 48px;
+  }
+  .funnel-viz {
+    position: relative;
+  }
+  .funnel-stage {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 22px 32px;
+    margin-bottom: 6px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 24px; align-items: center;
+    transition: all 0.3s;
+  }
+  .funnel-stage.leak {
+    background: var(--red-deep); border-color: var(--red);
+    transform: translateX(-10px);
+    box-shadow: 0 10px 30px rgba(200, 16, 46, 0.3);
+  }
+  .funnel-stage-1 { width: 100%; }
+  .funnel-stage-2 { width: 92%; margin-left: 4%; }
+  .funnel-stage-3 { width: 84%; margin-left: 8%; }
+  .funnel-stage-4 { width: 76%; margin-left: 12%; }
+  .funnel-stage-5 { width: 68%; margin-left: 16%; }
+  .funnel-stage-name {
+    font-family: var(--serif); font-size: 22px; font-weight: 500;
+  }
+  .funnel-stage-desc {
+    font-size: 12px; opacity: 0.7; margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+  .funnel-drop {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.55); font-weight: 600;
+    text-align: right;
+  }
+  .funnel-stage.leak .funnel-drop {
+    color: var(--white); font-weight: 700;
+  }
+  .funnel-leak-num {
+    font-family: var(--serif); font-size: 30px; font-weight: 600;
+    color: var(--white);
+    display: block; line-height: 1;
+  }
+
+  .leak-callout {
+    background: var(--red);
+    padding: 32px 36px;
+    border-left: 4px solid var(--white);
+    align-self: start;
+  }
+  .leak-callout-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.8); font-weight: 700; margin-bottom: 12px;
+  }
+  .leak-callout-huge {
+    font-family: var(--serif); font-size: 100px; font-weight: 700;
+    line-height: 0.9; margin-bottom: 12px;
+  }
+  .leak-callout-body {
+    font-family: var(--serif); font-size: 18px; font-style: italic;
+    line-height: 1.35; margin-bottom: 20px;
+  }
+  .leak-root-label {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.75); font-weight: 700;
+    border-top: 1px solid rgba(255,255,255,0.25); padding-top: 16px;
+    margin-bottom: 8px;
+  }
+  .leak-root { font-size: 14px; font-weight: 600; line-height: 1.4; }
+
+  /* ============ FIX CARDS ============ */
+  .fixes-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; margin-top: 48px;
+  }
+  .fix-card {
+    background: var(--white); color: var(--ink);
+    border-top: 4px solid var(--red);
+    padding: 36px 32px;
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow-md);
+  }
+  .fix-card.ref { border-top-color: var(--navy); }
+  .fix-card.er { border-top-color: var(--red); }
+  .fix-funnel-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red); font-weight: 700; margin-bottom: 16px;
+  }
+  .fix-card.ref .fix-funnel-tag { color: var(--navy); }
+  .fix-card-title {
+    font-family: var(--serif); font-size: 28px;
+    font-weight: 600; color: var(--navy);
+    line-height: 1.1; letter-spacing: -0.5px; margin-bottom: 10px;
+  }
+  .fix-card-conv {
+    font-size: 13px; color: var(--muted); font-weight: 500;
+    margin-bottom: 20px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .fix-card-conv strong { color: var(--red); font-weight: 700; }
+  .fix-card.ref .fix-card-conv strong { color: var(--navy); }
+
+  .fix-section-label {
+    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin-bottom: 14px;
+    margin-top: 20px;
+  }
+  .fix-section-label:first-of-type { margin-top: 0; }
+
+  .fix-link {
+    display: block; background: var(--navy); color: var(--white);
+    text-decoration: none; padding: 18px 22px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .fix-link:hover { background: var(--red); transform: translateX(4px); }
+  .fix-link-name {
+    font-family: var(--serif); font-size: 16px; font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 4px;
+  }
+  .fix-link-name::after {
+    content: "→"; margin-left: auto; font-size: 18px;
+  }
+  .fix-link-url {
+    font-family: 'SF Mono', 'Menlo', monospace;
+    font-size: 11px; opacity: 0.7;
+    word-break: break-all;
+  }
+
+  .fix-list { list-style: none; padding: 0; margin: 0; }
+  .fix-list li {
+    padding: 10px 0 10px 20px;
+    font-size: 13px; line-height: 1.5;
+    border-bottom: 1px solid var(--line-soft);
+    position: relative;
+    color: var(--ink);
+  }
+  .fix-list li:last-child { border-bottom: none; }
+  .fix-list li::before {
+    content: "▸"; position: absolute; left: 0; top: 10px;
+    color: var(--red); font-size: 11px;
+  }
+  .fix-card.ref .fix-list li::before { color: var(--navy); }
+
+  .er-data-point {
+    background: var(--red-light); border-left: 3px solid var(--red);
+    padding: 14px 18px; margin-bottom: 10px;
+  }
+  .er-data-num {
+    font-family: var(--serif); font-size: 22px; font-weight: 700;
+    color: var(--red); line-height: 1; display: inline-block; margin-right: 10px;
+  }
+  .er-data-text { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+  /* ============ CTA / FOOTER PORTAL ============ */
+  .mega-cta {
+    background: var(--red);
+    color: var(--white);
+    padding: 80px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 60px;
+  }
+  .mega-cta::before {
+    content: ""; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--navy);
+  }
+  .mega-cta-label {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 20px;
+  }
+  .mega-cta-title {
+    font-family: var(--serif); font-size: 56px;
+    font-weight: 600; line-height: 1.05;
+    letter-spacing: -1.5px;
+    max-width: 900px; margin: 0 auto 24px;
+  }
+  .mega-cta-title em { font-style: italic; color: var(--navy); font-weight: 400; }
+  .mega-cta-sub {
+    font-size: 17px; max-width: 600px; margin: 0 auto 40px;
+    opacity: 0.9;
+  }
+  .mega-cta-btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--navy); color: var(--white);
+    text-decoration: none;
+    padding: 20px 40px;
+    font-family: var(--serif); font-size: 20px; font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .mega-cta-btn:hover { background: var(--white); color: var(--navy); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .mega-cta-btn-url {
+    font-family: 'SF Mono', monospace; font-size: 12px;
+    margin-top: 16px; opacity: 0.7;
+  }
+
+  footer {
+    background: var(--navy-dark); color: rgba(255,255,255,0.6);
+    padding: 28px 60px; font-size: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer .brand-sub { color: rgba(255,255,255,0.6); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1100px) {
+    .seg-display-grid, .funnel-track { grid-template-columns: 1fr; }
+    .fixes-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 44px; }
+    .section { padding: 60px 30px; }
+    .hero { padding: 60px 30px 48px; }
+    .journey-section, .mega-cta { padding: 60px 30px; }
+    .control-panel { gap: 20px; padding: 24px; }
+    .control-select { min-width: 100%; }
+    .info-metrics { grid-template-columns: 1fr 1fr 1fr; }
+    .ranking-row { grid-template-columns: 50px 1.5fr 1fr 2fr 1.5fr; gap: 12px; padding: 14px 16px; font-size: 13px; }
+    .ranking-row.header { font-size: 9px; padding: 12px 16px; }
+    .mega-cta-title { font-size: 36px; }
+    .nav-links { display: none; }
+    .topbar { padding: 12px 20px; }
+    .hero-stats { flex-wrap: wrap; gap: 30px; }
+  }
+  @media (max-width: 640px) {
+    .section-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .hero h1 { font-size: 34px; }
+    .section-title { font-size: 28px; }
+    .mega-cta-title { font-size: 28px; }
+    .info-dept-name { font-size: 32px; }
+    .info-metric-val { font-size: 22px; }
+    .ranking-row { grid-template-columns: 40px 1fr 1fr; gap: 10px; }
+    .ranking-row .rank-bar-wrap, .ranking-row .split-bar-wrap { display: none; }
+    .ranking-row.header .col-bar, .ranking-row.header .col-split { display: none; }
+  }
+
+  .fadein { animation: fadein 0.5s ease-out; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">N</div>
+    <div class="brand-text">
+      <div class="brand-name">Narayana Health</div>
+      <div class="brand-sub">Raipur-MMI · Chhattisgarh</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#dept">Department</a>
+    <a href="#ranking">Targeting</a>
+    <a href="#bigpic">Big Picture</a>
+    <a href="#journey">Journey</a>
+    <a href="#fixes">Fixes</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">Business Research · Strategy Explorer</div>
+  <h1>Converting footfall <em>into care.</em></h1>
+  <p class="hero-sub">
+    An interactive walk-through of the five-layer framework — department, doctor, geography, payer and funnel —
+    that diagnoses where patient demand enters the Narayana system, and where it leaks out.
+  </p>
+  <div class="hero-stats">
+    <div>
+      <div class="hstat-num">5,577</div>
+      <div class="hstat-label">OP Consultations</div>
+    </div>
+    <div>
+      <div class="hstat-num">506</div>
+      <div class="hstat-label">IP Admissions</div>
+    </div>
+    <div>
+      <div class="hstat-num">9<span class="unit">%</span></div>
+      <div class="hstat-label">Blended Conversion</div>
+    </div>
+    <div>
+      <div class="hstat-num">₹1,114<span class="unit">L</span></div>
+      <div class="hstat-label">State Revenue (FY avg)</div>
+    </div>
+    <div>
+      <div class="hstat-num">20<span class="unit">%</span></div>
+      <div class="hstat-label">Decision-Stage Leak</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: DEPARTMENT SELECTOR -->
+<section class="section" id="dept">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">Layer 1 · Department</div>
+      <h2 class="section-title">Select a department — <em>see where it lives.</em></h2>
+    </div>
+    <p class="section-lede">
+      Every specialty is plotted on volume × conversion. Pick one below, and the matrix will highlight
+      the quadrant it belongs to, alongside the strategic directive for that segment.
+    </p>
+  </div>
+
+  <div class="control-panel">
+    <div class="control-group">
+      <label class="control-label">Select Department</label>
+      <select class="control-select" id="deptSelect"></select>
+    </div>
+  </div>
+
+  <div class="seg-display-grid">
+    <!-- 2x2 MATRIX -->
+    <div class="quad-2x2" id="deptQuad">
+      <div class="quad-cell tl" data-seg="LVHC">
+        <div class="quad-cell-label">Hidden Gem</div>
+        <div class="quad-cell-body">Low Volume<br>High Conversion</div>
+      </div>
+      <div class="quad-cell tr" data-seg="HVHC">
+        <div class="quad-cell-label">Growth Engine</div>
+        <div class="quad-cell-body">High Volume<br>High Conversion</div>
+      </div>
+      <div class="quad-cell bl" data-seg="LVLC">
+        <div class="quad-cell-label">Minimal</div>
+        <div class="quad-cell-body">Low Volume<br>Low Conversion</div>
+      </div>
+      <div class="quad-cell br" data-seg="HVLC">
+        <div class="quad-cell-label">Biggest Leakage</div>
+        <div class="quad-cell-body">High Volume<br>Low Conversion</div>
+      </div>
+      <div class="quad-bubbles-layer" id="deptBubbles"></div>
+      <div class="quad-axis-y">Conversion ↑</div>
+      <div class="quad-axis-x">Volume →</div>
+    </div>
+
+    <!-- DEPT INFO PANEL -->
+    <div class="info-panel">
+      <div class="info-dept-name" id="deptName">Cardiac</div>
+      <div class="info-segment-badge badge-LVHC" id="deptBadge">Hidden Gem</div>
+      <div class="info-metrics">
+        <div class="info-metric">
+          <div class="info-metric-val" id="deptRev">₹67.1<span style="font-size:16px; color:var(--muted); font-weight:400;">L</span></div>
+          <div class="info-metric-lbl">Revenue</div>
+        </div>
+        <div class="info-metric">
+          <div class="info-metric-val" id="deptVol">80</div>
+          <div class="info-metric-lbl">Volume (OP+IP)</div>
+        </div>
+        <div class="info-metric">
+          <div class="info-metric-val" id="deptRatio">0.54</div>
+          <div class="info-metric-lbl">IP/OP Ratio</div>
+        </div>
+      </div>
+      <div class="info-directive">
+        <div class="info-directive-label">Strategic directive</div>
+        <div class="info-directive-body" id="deptDirective">
+          Strong close rate, small footprint. Grow the demand without diluting the close.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: RANKING -->
+<section class="section" id="ranking" style="background: var(--white); max-width: none; padding: 80px 60px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+  <div style="max-width: 1500px; margin: 0 auto;">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">Marketing Targeting</div>
+      <h2 class="section-title">Rank districts <em>by what matters.</em></h2>
+    </div>
+    <p class="section-lede">
+      For the selected department, order all 22 Chhattisgarh districts by volume, conversion or revenue —
+      and see the cash-vs-sponsorship payer split for each.
+    </p>
+  </div>
+
+  <div class="ranking-head">
+    <div class="ranking-label">Ranking <em><span id="rankDept">Cardiac</span></em> districts by</div>
+    <div class="seg">
+      <button class="seg-btn active" data-metric="revenue">Revenue</button>
+      <button class="seg-btn" data-metric="volume">Volume</button>
+      <button class="seg-btn" data-metric="ratio">Conversion</button>
+    </div>
+  </div>
+
+  <div class="ranking-grid" id="rankingGrid">
+    <!-- rendered by JS -->
+  </div>
+  </div>
+</section>
+
+<!-- SECTION 3: BIG PICTURE -->
+<section class="section" id="bigpic">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">See the whole picture</div>
+      <h2 class="section-title">Everything <em>on one matrix.</em></h2>
+    </div>
+    <p class="section-lede">
+      Plot all 12 departments or all 22 districts on the volume × conversion grid. Bubble size = revenue.
+      Hover any dot for the underlying numbers.
+    </p>
+  </div>
+
+  <div class="bigpic-controls">
+    <div class="bigpic-mode">
+      <button class="mode-btn active" data-mode="dept">Departments</button>
+      <button class="mode-btn" data-mode="geo">Districts</button>
+    </div>
+  </div>
+
+  <div class="bigpic-chart-wrap">
+    <div class="bigpic-chart" id="bigpicChart">
+      <div class="bp-quad-bg-fill tl"></div>
+      <div class="bp-quad-bg-fill tr"></div>
+      <div class="bp-quad-bg-fill bl"></div>
+      <div class="bp-quad-bg-fill br"></div>
+      <div class="bp-quad-label tl">Hidden Gems</div>
+      <div class="bp-quad-label tr">Growth Engines</div>
+      <div class="bp-quad-label bl">Minimal</div>
+      <div class="bp-quad-label br">Biggest Leakage</div>
+    </div>
+    <div style="display: flex; justify-content: space-between; margin-top: 44px;">
+      <div class="bp-axis-legend" style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 600;">
+        <span id="bpAxisYlabel">← Conversion (IP/OP) →</span>
+      </div>
+      <div class="bp-axis-legend" style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 600;">
+        <span id="bpAxisXlabel">← Volume (OP+IP) →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+</section>
+
+<!-- SECTION 4: PATIENT JOURNEY -->
+<section class="journey-section" id="journey">
+  <div class="journey-wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Layer 5 · Funnel</div>
+        <h2 class="section-title">The patient journey — <em>and where it leaks.</em></h2>
+      </div>
+      <p class="section-lede">
+        Awareness → OPD visit → decision → admission → follow-up. Competitor benchmarking
+        located a single stage doing the most damage.
+      </p>
+    </div>
+
+    <div class="funnel-track">
+      <div class="funnel-viz">
+        <div class="funnel-stage funnel-stage-1">
+          <div>
+            <div class="funnel-stage-name">Awareness</div>
+            <div class="funnel-stage-desc">Hospital visibility in the region</div>
+          </div>
+          <div class="funnel-drop">↓ 20% drop</div>
+        </div>
+        <div class="funnel-stage funnel-stage-2">
+          <div>
+            <div class="funnel-stage-name">OPD Visit</div>
+            <div class="funnel-stage-desc">Patient reaches OPD consultation</div>
+          </div>
+          <div class="funnel-drop">↓ 25% drop</div>
+        </div>
+        <div class="funnel-stage funnel-stage-3 leak">
+          <div>
+            <div class="funnel-stage-name">Decision</div>
+            <div class="funnel-stage-desc">"Should I undergo the procedure?"</div>
+          </div>
+          <div class="funnel-drop">
+            <span class="funnel-leak-num">20%</span>
+            leakage
+          </div>
+        </div>
+        <div class="funnel-stage funnel-stage-4">
+          <div>
+            <div class="funnel-stage-name">Admission</div>
+            <div class="funnel-stage-desc">Converts to IP — revenue moment</div>
+          </div>
+          <div class="funnel-drop">↓ 33% drop</div>
+        </div>
+        <div class="funnel-stage funnel-stage-5">
+          <div>
+            <div class="funnel-stage-name">Follow-up</div>
+            <div class="funnel-stage-desc">Post-discharge retention</div>
+          </div>
+          <div class="funnel-drop">continuing</div>
+        </div>
+      </div>
+
+      <div class="leak-callout">
+        <div class="leak-callout-label">The leakage</div>
+        <div class="leak-callout-huge">20%</div>
+        <div class="leak-callout-body">
+          of OPD patients drop out at the <strong>decision stage</strong> — the moment they ask themselves,
+          "should I go through with this?"
+        </div>
+        <div class="leak-root-label">Root cause</div>
+        <div class="leak-root">
+          Trust gap at the second-opinion moment. Patients seek external validation. Alternative hospitals get a free look-in. We lose a patient who already walked in.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: FUNNEL FIXES -->
+<section class="section" id="fixes">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">The Prescriptions</div>
+      <h2 class="section-title">Three funnels, <em>three fixes.</em></h2>
+    </div>
+    <p class="section-lede">
+      Each funnel has a distinct leakage profile and a distinct fix. Launchable prototypes and the full set of recommendations from the deck.
+    </p>
+  </div>
+
+  <div class="fixes-grid">
+    <!-- OPD -> IPD -->
+    <div class="fix-card">
+      <div class="fix-funnel-tag">▶ OPD → IPD · Flagship Fix</div>
+      <div class="fix-card-title">Close the 20% decision-stage leak</div>
+      <div class="fix-card-conv"><strong>Conversion ≈ 9%</strong> · Largest volume, weakest conversion — this is where the biggest revenue is parked.</div>
+
+      <div class="fix-section-label">Launchable prototypes</div>
+      <a class="fix-link" href="https://siddharthaaryan.github.io/2nd_OPINION/" target="_blank" rel="noopener">
+        <div class="fix-link-name">Online 2nd-Opinion Portal</div>
+        <div class="fix-link-url">siddharthaaryan.github.io/2nd_OPINION</div>
+      </a>
+      <a class="fix-link" href="https://siddharthaaryan.github.io/Parikshit/#consult" target="_blank" rel="noopener">
+        <div class="fix-link-name">Parikshit — Symptom Risk Score</div>
+        <div class="fix-link-url">siddharthaaryan.github.io/Parikshit/#consult</div>
+      </a>
+
+      <div class="fix-section-label">Other recommendations from the deck</div>
+      <ul class="fix-list">
+        <li><strong>Turn the Trust Gap into a Trust Bridge</strong> — Narayana specialists (and global consultants) available to anyone, no hospital/doctor details asked → zero bias</li>
+        <li>Extend the Covid-era telehealth stack beyond oncology to all specialties — ~50,000/year volume at Apollo scale</li>
+        <li>1–3% conversion → ~1,000 additional IPD cases/year → ₹20–30 Cr revenue impact</li>
+        <li><strong>Get-your-family-tested</strong> — genetic + lifestyle screening at OPD→IPD interface when trust is peak</li>
+        <li><strong>Ex-IPD peer community</strong> — new admits talk to recovered patients; trust transfer at the decision moment (+2–5% retention uplift)</li>
+        <li><strong>Doctor assignment rule</strong> — re-sequence OPD doctors: HC-HV → HC-LV → LC-HV → LC-LV (conversion sharpness first)</li>
+        <li>Close-the-loop feedback: patient NPS, doctor debriefs, complication registry</li>
+        <li>Target payers: CASH + INSURANCE segments (re-shape 45% cash → 30%, lift insurance 22% → 35%)</li>
+      </ul>
+    </div>
+
+    <!-- REFERRAL -> IPD -->
+    <div class="fix-card ref">
+      <div class="fix-funnel-tag">▶ Referral → IPD · Build the Moat</div>
+      <div class="fix-card-title">A network a competitor can't buy</div>
+      <div class="fix-card-conv"><strong>Conversion ≈ 25–35%</strong> · Mid-volume, mid-conversion, but highest strategic value — referrals build a moat competitors can't run display ads against.</div>
+
+      <div class="fix-section-label">Launchable prototype</div>
+      <a class="fix-link" href="https://siddharthaaryan.github.io/Narayana_Connect/" target="_blank" rel="noopener">
+        <div class="fix-link-name">Narayana Connect — Urban ↔ Rural Consult</div>
+        <div class="fix-link-url">siddharthaaryan.github.io/Narayana_Connect</div>
+      </a>
+
+      <div class="fix-section-label">Other recommendations from the deck</div>
+      <ul class="fix-list">
+        <li><strong>Urban ↔ rural doctor consultation network</strong> — rural GPs consult Narayana specialists on live cases. Patient gets expert input; network expands both ways</li>
+        <li>eSanjeevani does 276M consults/year with a 3–5% referral rate — translates to 8–14M referrals, ~1–2% converting to large-hospital IPDs (100k–500k nationally)</li>
+        <li><strong>CRM carpet-coverage (Ravi Sir plan)</strong> — every local doctor mapped, tracked, scored. Relationship SLAs, monthly touchpoints. Low-cost, compounding</li>
+        <li><strong>Ambulance + pathology + radiology + pharma tie-ins</strong> — every adjacent touchpoint becomes a conversion input and data point (known profiles before they walk in)</li>
+        <li>In-house diagnostics boost conversion +20–30%; external labs depress it –10–15% — a structural lever, not a campaign</li>
+        <li><strong>Build for medical tourism</strong> — Apollo earns ~6% revenue from it; peer chains 3–8%. High-value per case; requires international-insurance workflows</li>
+      </ul>
+    </div>
+
+    <!-- ER -> IPD -->
+    <div class="fix-card er">
+      <div class="fix-funnel-tag">▶ ER → IPD · Infrastructure Play</div>
+      <div class="fix-card-title">Build the ambulance + tie-in network</div>
+      <div class="fix-card-conv"><strong>Conversion ≈ 40–60%</strong> · Highest intrinsic conversion — the patient needs care NOW. Volume is the constraint, not close rate.</div>
+
+      <div class="fix-section-label">Data that favours the idea</div>
+      <div class="er-data-point"><span class="er-data-num">22,000</span><span class="er-data-text">total ambulances in India today</span></div>
+      <div class="er-data-point"><span class="er-data-num">1:63,000</span><span class="er-data-text">current ambulance density — far below the 1:500,000 ALS norm (WHO-aligned)</span></div>
+      <div class="er-data-point"><span class="er-data-num">~360</span><span class="er-data-text">ambulances Chhattisgarh should have; ~350–500 exist</span></div>
+      <div class="er-data-point"><span class="er-data-num">12,000</span><span class="er-data-text">cases/year an Apollo-style fleet handles at ~10% IPD conversion</span></div>
+      <div class="er-data-point"><span class="er-data-num">₹240 Cr</span><span class="er-data-text">associated revenue potential (~3% of operations)</span></div>
+
+      <div class="fix-section-label">Other recommendations from the deck</div>
+      <ul class="fix-list">
+        <li><strong>Ambulance fleet density + strategic placement</strong> — hotspot-based, Red.Health-style startup partnerships (100–200 partner ambulances per startup)</li>
+        <li>Minutes shaved off response time directly raises IPD conversion via trust + speed</li>
+        <li><strong>Accident-hotspot mapping</strong> — becomes a proprietary data asset over time</li>
+        <li><strong>Pathology / radiology / pharma tie-ins</strong> — catch patients upstream of the ER, bring them in with a known profile</li>
+        <li><strong>24×7 acute-care positioning</strong> — brand Narayana as the default choice when time is critical</li>
+        <li>Indirect IPD boost via the trust + speed equation — every adjacency adds to close rate</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MEGA CTA -->
+<div class="mega-cta">
+  <div class="mega-cta-label">See the complete story</div>
+  <div class="mega-cta-title">The full <em>Narayana-Narayana</em> story</div>
+  <p class="mega-cta-sub">
+    The complete presentation — five layers, four quadrants, three funnels, one goal.
+  </p>
+  <a class="mega-cta-btn" href="https://siddharthaaryan.github.io/NARAYANA-NARAYANA/" target="_blank" rel="noopener">
+    Open the full presentation  →
+  </a>
+  <div class="mega-cta-btn-url">siddharthaaryan.github.io/NARAYANA-NARAYANA</div>
+</div>
+
+<footer>
+  <div>
+    <div class="brand-name" style="color: var(--white); font-family: var(--serif); font-size: 14px;">Narayana Health · Raipur-MMI · Strategy Explorer</div>
+    <div class="brand-sub" style="margin-top: 4px;">Prepared by Sid · IIM Jammu · Business Research · FY2022–2025 data</div>
+  </div>
+  <div>© 2026</div>
+</footer>
+
+<!-- DATA + LOGIC -->
+<script>
+// ========== DATA ==========
+const DEPARTMENTS = [
+  // name, display, rev, op, ip, vol, ratio, segment, directive
+  { key: 'CARDIAC',  name: 'Cardiac',         rev: 67.1, op: 52,  ip: 28, vol: 80,  ratio: 0.54, seg: 'LVHC',
+    directive: 'Strong close rate, small footprint. Grow the demand without diluting the close.' },
+  { key: 'NEURO',    name: 'Neuro',           rev: 86.9, op: 98,  ip: 20, vol: 118, ratio: 0.20, seg: 'HVHC',
+    directive: 'High volume already converting well. Protect the standard; scale the signal.' },
+  { key: 'GENERAL',  name: 'General Surgery', rev: 42.1, op: 116, ip: 39, vol: 155, ratio: 0.34, seg: 'HVHC',
+    directive: 'High volume already converting well. Protect the standard; scale the signal.' },
+  { key: 'UROLOGY',  name: 'Urology',         rev: 28.7, op: 200, ip: 32, vol: 232, ratio: 0.16, seg: 'HVLC',
+    directive: 'High footfall, weak conversion. Fix first — highest ROI on earth.' },
+  { key: 'ORTHO',    name: 'Orthopaedics',    rev: 29.5, op: 171, ip: 20, vol: 191, ratio: 0.12, seg: 'HVLC',
+    directive: 'High footfall, weak conversion. Fix first — highest ROI on earth.' },
+  { key: 'ONCO',     name: 'Oncology',        rev: 11.2, op: 69,  ip: 15, vol: 84,  ratio: 0.22, seg: 'LVHC',
+    directive: 'Strong close rate, small footprint. Grow the demand without diluting the close.' },
+  { key: 'GASTRO',   name: 'Gastro',          rev: 6.9,  op: 17,  ip: 1,  vol: 18,  ratio: 0.06, seg: 'LVLC',
+    directive: 'Small footprint, weak close. Revamp or de-prioritise; fix capability first.' },
+  { key: 'PLASTIC',  name: 'Plastic Surgery', rev: 4.5,  op: 28,  ip: 1,  vol: 29,  ratio: 0.04, seg: 'LVLC',
+    directive: 'Small footprint, weak close. Capability + positioning gap — not a marketing problem.' },
+  { key: 'THORACIC', name: 'Thoracic',        rev: 6.1,  op: 0,   ip: 0,  vol: 0,   ratio: null, seg: 'DATA',
+    directive: 'Revenue exists but zero OP/IP entries — reporting problem. Fix the data before any campaign.' },
+  { key: 'OPTHA',    name: 'Ophthalmology',   rev: 6.0,  op: 121, ip: 1,  vol: 122, ratio: 0.01, seg: 'HVLC',
+    directive: 'High footfall, almost zero conversion — execution gap on daycare cataract capture.' },
+  { key: 'OBST',     name: 'Obstetrics & Gynae', rev: 20.8, op: 166, ip: 9, vol: 175, ratio: 0.05, seg: 'HVLC',
+    directive: 'Massive OP but almost no admissions — system-level conversion failure.' },
+  { key: 'DENTAL',   name: 'Dental',          rev: 2.7,  op: 25,  ip: 0,  vol: 25,  ratio: 0.00, seg: 'LVLC',
+    directive: 'OP-driven specialty — IP not a meaningful KPI here. Keep steady; not a priority.' }
+];
+
+// Per-department district data
+const DEPT_DISTRICTS = {
+  CARDIAC: [
+    { d:'Durg',        rev:23.7, op:8,  ip:7,  vol:15, ratio:0.88, cash:0.506, spon:0.494 },
+    { d:'Raipur',      rev:9.8,  op:18, ip:5,  vol:23, ratio:0.28, cash:0.643, spon:0.357 },
+    { d:'Surguja',     rev:7.4,  op:4,  ip:2,  vol:6,  ratio:0.50, cash:0.014, spon:0.986 },
+    { d:'Raigarh',     rev:7.0,  op:4,  ip:2,  vol:6,  ratio:0.50, cash:1.000, spon:0.000 },
+    { d:'Bilaspur',    rev:5.0,  op:2,  ip:0,  vol:2,  ratio:0.00, cash:0.000, spon:1.000 },
+    { d:'Korba',       rev:4.3,  op:2,  ip:1,  vol:3,  ratio:0.50, cash:0.000, spon:1.000 },
+    { d:'Dhamtari',    rev:3.4,  op:0,  ip:2,  vol:2,  ratio:null, cash:0.000, spon:1.000 },
+    { d:'Janjgir',     rev:3.0,  op:5,  ip:3,  vol:8,  ratio:0.60, cash:0.033, spon:0.967 },
+    { d:'Rajnandgaon', rev:1.8,  op:1,  ip:3,  vol:4,  ratio:3.00, cash:0.000, spon:1.000 },
+    { d:'Kanker',      rev:1.6,  op:1,  ip:0,  vol:1,  ratio:0.00, cash:0.000, spon:1.000 },
+    { d:'Dantewada',   rev:0.1,  op:1,  ip:0,  vol:1,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Mahasamund',  rev:0.1,  op:2,  ip:2,  vol:4,  ratio:1.00, cash:1.000, spon:0.000 },
+    { d:'Bastar',      rev:0.0,  op:2,  ip:1,  vol:3,  ratio:0.50, cash:0.000, spon:1.000 },
+    { d:'Koriya',      rev:0.0,  op:1,  ip:0,  vol:1,  ratio:0.00, cash:0.000, spon:1.000 },
+    { d:'Kondagaon',   rev:0.0,  op:1,  ip:0,  vol:1,  ratio:0.00, cash:0.000, spon:1.000 },
+  ],
+  NEURO: [
+    { d:'Mahasamund',  rev:25.3, op:6,  ip:3, vol:9,  ratio:0.50, cash:0.506, spon:0.494 },
+    { d:'Raipur',      rev:23.0, op:31, ip:4, vol:35, ratio:0.13, cash:0.191, spon:0.809 },
+    { d:'Janjgir',     rev:6.9,  op:12, ip:1, vol:13, ratio:0.08, cash:0.304, spon:0.696 },
+    { d:'Dhamtari',    rev:6.5,  op:7,  ip:4, vol:11, ratio:0.57, cash:0.769, spon:0.231 },
+    { d:'Rajnandgaon', rev:6.1,  op:5,  ip:1, vol:6,  ratio:0.20, cash:1.000, spon:0.000 },
+    { d:'Durg',        rev:4.7,  op:12, ip:3, vol:15, ratio:0.25, cash:0.085, spon:0.915 },
+    { d:'Kanker',      rev:4.3,  op:5,  ip:1, vol:6,  ratio:0.20, cash:0.023, spon:0.977 },
+    { d:'Surguja',     rev:3.3,  op:8,  ip:2, vol:10, ratio:0.25, cash:0.454, spon:0.546 },
+    { d:'Bilaspur',    rev:2.8,  op:2,  ip:0, vol:2,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Kawardha',    rev:2.0,  op:2,  ip:0, vol:2,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Raigarh',     rev:1.9,  op:3,  ip:1, vol:4,  ratio:0.33, cash:1.000, spon:0.000 },
+    { d:'Dantewada',   rev:0.0,  op:2,  ip:0, vol:2,  ratio:0.00, cash:null,  spon:null },
+    { d:'Korba',       rev:0.0,  op:3,  ip:0, vol:3,  ratio:0.00, cash:null,  spon:null },
+  ],
+  GENERAL: [
+    { d:'Raipur',      rev:16.2, op:65, ip:21, vol:86, ratio:0.32, cash:0.377, spon:0.623 },
+    { d:'Kawardha',    rev:9.4,  op:1,  ip:3,  vol:4,  ratio:3.00, cash:0.075, spon:0.925 },
+    { d:'Durg',        rev:5.0,  op:6,  ip:6,  vol:12, ratio:1.00, cash:0.160, spon:0.840 },
+    { d:'Raigarh',     rev:3.1,  op:3,  ip:1,  vol:4,  ratio:0.33, cash:0.064, spon:0.936 },
+    { d:'Janjgir',     rev:2.1,  op:4,  ip:0,  vol:4,  ratio:0.00, cash:0.000, spon:1.000 },
+    { d:'Mahasamund',  rev:1.8,  op:12, ip:2,  vol:14, ratio:0.17, cash:1.000, spon:0.000 },
+    { d:'Bilaspur',    rev:1.6,  op:0,  ip:1,  vol:1,  ratio:null, cash:0.063, spon:0.937 },
+    { d:'Dhamtari',    rev:1.5,  op:4,  ip:1,  vol:5,  ratio:0.25, cash:1.000, spon:0.000 },
+    { d:'Jashpur',     rev:0.7,  op:2,  ip:1,  vol:3,  ratio:0.50, cash:1.000, spon:0.000 },
+    { d:'Korba',       rev:0.3,  op:0,  ip:0,  vol:0,  ratio:null, cash:null,  spon:null },
+    { d:'Surguja',     rev:0.2,  op:5,  ip:1,  vol:6,  ratio:0.20, cash:0.500, spon:0.500 },
+    { d:'Koriya',      rev:0.1,  op:4,  ip:0,  vol:4,  ratio:0.00, cash:0.000, spon:1.000 },
+  ],
+  UROLOGY: [
+    { d:'Raipur',      rev:10.7, op:97, ip:11, vol:108, ratio:0.11, cash:0.523, spon:0.477 },
+    { d:'Durg',        rev:5.9,  op:17, ip:5,  vol:22,  ratio:0.29, cash:0.525, spon:0.475 },
+    { d:'Raigarh',     rev:2.9,  op:7,  ip:1,  vol:8,   ratio:0.14, cash:0.103, spon:0.897 },
+    { d:'Bemetara',    rev:1.8,  op:1,  ip:1,  vol:2,   ratio:1.00, cash:1.000, spon:0.000 },
+    { d:'Korba',       rev:1.6,  op:2,  ip:2,  vol:4,   ratio:1.00, cash:1.000, spon:0.000 },
+    { d:'Rajnandgaon', rev:1.1,  op:3,  ip:1,  vol:4,   ratio:0.33, cash:1.000, spon:0.000 },
+    { d:'Mahasamund',  rev:1.0,  op:11, ip:2,  vol:13,  ratio:0.18, cash:0.700, spon:0.300 },
+    { d:'Kanker',      rev:0.9,  op:1,  ip:1,  vol:2,   ratio:1.00, cash:1.000, spon:0.000 },
+    { d:'Bastar',      rev:0.8,  op:4,  ip:2,  vol:6,   ratio:0.50, cash:0.375, spon:0.625 },
+    { d:'Dhamtari',    rev:0.5,  op:15, ip:1,  vol:16,  ratio:0.07, cash:1.000, spon:0.000 },
+    { d:'Janjgir',     rev:0.5,  op:18, ip:2,  vol:20,  ratio:0.11, cash:0.800, spon:0.200 },
+    { d:'Surguja',     rev:0.4,  op:8,  ip:0,  vol:8,   ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Bilaspur',    rev:0.3,  op:5,  ip:1,  vol:6,   ratio:0.20, cash:1.000, spon:0.000 },
+    { d:'Dantewada',   rev:0.1,  op:4,  ip:2,  vol:6,   ratio:0.50, cash:0.000, spon:1.000 },
+    { d:'Koriya',      rev:0.1,  op:2,  ip:0,  vol:2,   ratio:0.00, cash:0.000, spon:1.000 },
+  ],
+  ONCO: [
+    { d:'Raipur',      rev:2.7, op:13, ip:2, vol:15, ratio:0.15, cash:0.074, spon:0.926 },
+    { d:'Bastar',      rev:2.4, op:2,  ip:2, vol:4,  ratio:1.00, cash:1.000, spon:0.000 },
+    { d:'Bilaspur',    rev:2.2, op:5,  ip:2, vol:7,  ratio:0.40, cash:0.182, spon:0.818 },
+    { d:'Kondagaon',   rev:1.9, op:3,  ip:1, vol:4,  ratio:0.33, cash:0.000, spon:1.000 },
+    { d:'Rajnandgaon', rev:0.6, op:2,  ip:2, vol:4,  ratio:1.00, cash:0.167, spon:0.833 },
+    { d:'Korba',       rev:0.6, op:3,  ip:2, vol:5,  ratio:0.67, cash:0.167, spon:0.833 },
+    { d:'Janjgir',     rev:0.3, op:8,  ip:1, vol:9,  ratio:0.13, cash:1.000, spon:0.000 },
+    { d:'Kanker',      rev:0.1, op:10, ip:1, vol:11, ratio:0.10, cash:1.000, spon:0.000 },
+    { d:'Mahasamund',  rev:0.1, op:5,  ip:1, vol:6,  ratio:0.20, cash:1.000, spon:0.000 },
+    { d:'Surguja',     rev:0.0, op:2,  ip:0, vol:2,  ratio:0.00, cash:null,  spon:null },
+    { d:'Jashpur',     rev:0.0, op:1,  ip:1, vol:2,  ratio:1.00, cash:null,  spon:null },
+    { d:'Raigarh',     rev:0.0, op:1,  ip:0, vol:1,  ratio:0.00, cash:null,  spon:null },
+    { d:'Koriya',      rev:0.0, op:5,  ip:0, vol:5,  ratio:0.00, cash:0.000, spon:1.000 },
+    { d:'Dantewada',   rev:0.0, op:4,  ip:0, vol:4,  ratio:0.00, cash:null,  spon:null },
+    { d:'Durg',        rev:0.0, op:3,  ip:0, vol:3,  ratio:0.00, cash:null,  spon:null },
+    { d:'Dhamtari',    rev:0.0, op:2,  ip:0, vol:2,  ratio:0.00, cash:null,  spon:null },
+  ],
+  ORTHO: [
+    { d:'Raipur',      rev:19.8, op:78, ip:12, vol:90, ratio:0.15, cash:0.167, spon:0.833 },
+    { d:'Dantewada',   rev:2.7,  op:9,  ip:2,  vol:11, ratio:0.22, cash:0.333, spon:0.667 },
+    { d:'Mahasamund',  rev:1.6,  op:12, ip:0,  vol:12, ratio:0.00, cash:0.125, spon:0.875 },
+    { d:'Kanker',      rev:1.2,  op:3,  ip:1,  vol:4,  ratio:0.33, cash:1.000, spon:0.000 },
+    { d:'Durg',        rev:1.0,  op:26, ip:2,  vol:28, ratio:0.08, cash:1.000, spon:0.000 },
+    { d:'Koriya',      rev:0.9,  op:5,  ip:1,  vol:6,  ratio:0.20, cash:0.000, spon:1.000 },
+    { d:'Dhamtari',    rev:0.9,  op:12, ip:0,  vol:12, ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Raigarh',     rev:0.6,  op:5,  ip:0,  vol:5,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Surguja',     rev:0.5,  op:7,  ip:1,  vol:8,  ratio:0.14, cash:0.800, spon:0.200 },
+    { d:'Janjgir',     rev:0.2,  op:6,  ip:1,  vol:7,  ratio:0.17, cash:0.500, spon:0.500 },
+    { d:'Rajnandgaon', rev:0.0,  op:3,  ip:0,  vol:3,  ratio:0.00, cash:null,  spon:null },
+    { d:'Bilaspur',    rev:0.0,  op:2,  ip:0,  vol:2,  ratio:0.00, cash:null,  spon:null },
+    { d:'Bastar',      rev:0.0,  op:2,  ip:0,  vol:2,  ratio:0.00, cash:null,  spon:null },
+  ],
+  OBST: [
+    { d:'Raipur',      rev:14.0, op:98, ip:6, vol:104, ratio:0.06, cash:0.500, spon:0.500 },
+    { d:'Bastar',      rev:2.1,  op:5,  ip:0, vol:5,   ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Durg',        rev:2.0,  op:12, ip:2, vol:14,  ratio:0.17, cash:0.950, spon:0.050 },
+    { d:'Surguja',     rev:1.7,  op:7,  ip:1, vol:8,   ratio:0.14, cash:0.000, spon:1.000 },
+    { d:'Kanker',      rev:0.2,  op:5,  ip:0, vol:5,   ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Mahasamund',  rev:0.2,  op:2,  ip:0, vol:2,   ratio:0.00, cash:0.000, spon:1.000 },
+    { d:'Kawardha',    rev:0.2,  op:1,  ip:0, vol:1,   ratio:0.00, cash:0.000, spon:1.000 },
+    { d:'Dhamtari',    rev:0.1,  op:6,  ip:0, vol:6,   ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Dantewada',   rev:0.1,  op:7,  ip:0, vol:7,   ratio:0.00, cash:0.000, spon:1.000 },
+    { d:'Janjgir',     rev:0.1,  op:5,  ip:0, vol:5,   ratio:0.00, cash:1.000, spon:0.000 },
+  ],
+  OPTHA: [
+    { d:'Raipur',      rev:2.3, op:66, ip:0, vol:66, ratio:0.00, cash:0.435, spon:0.565 },
+    { d:'Durg',        rev:0.8, op:7,  ip:1, vol:8,  ratio:0.14, cash:1.000, spon:0.000 },
+    { d:'Dantewada',   rev:0.7, op:6,  ip:0, vol:6,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Koriya',      rev:0.6, op:2,  ip:0, vol:2,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Bilaspur',    rev:0.5, op:2,  ip:0, vol:2,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Raigarh',     rev:0.2, op:5,  ip:0, vol:5,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Kanker',      rev:0.2, op:3,  ip:0, vol:3,  ratio:0.00, cash:0.500, spon:0.500 },
+    { d:'Mahasamund',  rev:0.2, op:5,  ip:0, vol:5,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Janjgir',     rev:0.1, op:4,  ip:0, vol:4,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Surguja',     rev:0.1, op:6,  ip:0, vol:6,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Dhamtari',    rev:0.1, op:5,  ip:0, vol:5,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Jashpur',     rev:0.1, op:3,  ip:0, vol:3,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Rajnandgaon', rev:0.1, op:2,  ip:0, vol:2,  ratio:0.00, cash:1.000, spon:0.000 },
+  ],
+  GASTRO: [
+    { d:'Raipur',      rev:6.2, op:9, ip:1, vol:10, ratio:0.11, cash:0.468, spon:0.532 },
+    { d:'Janjgir',     rev:0.5, op:1, ip:0, vol:1,  ratio:0.00, cash:0.000, spon:1.000 },
+    { d:'Durg',        rev:0.1, op:1, ip:0, vol:1,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Bilaspur',    rev:0.1, op:1, ip:0, vol:1,  ratio:0.00, cash:0.000, spon:1.000 },
+    { d:'Koriya',      rev:0.0, op:2, ip:0, vol:2,  ratio:0.00, cash:0.000, spon:1.000 },
+  ],
+  DENTAL: [
+    { d:'Raipur',      rev:2.2, op:18, ip:0, vol:18, ratio:0.00, cash:0.864, spon:0.136 },
+    { d:'Durg',        rev:0.4, op:3,  ip:0, vol:3,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Dantewada',   rev:0.1, op:3,  ip:0, vol:3,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Mahasamund',  rev:0.0, op:1,  ip:0, vol:1,  ratio:0.00, cash:null,  spon:null },
+  ],
+  PLASTIC: [
+    { d:'Raipur',      rev:2.2, op:11, ip:1, vol:12, ratio:0.09, cash:0.500, spon:0.500 },
+    { d:'Surguja',     rev:0.8, op:1,  ip:0, vol:1,  ratio:0.00, cash:0.250, spon:0.750 },
+    { d:'Durg',        rev:0.8, op:6,  ip:0, vol:6,  ratio:0.00, cash:1.000, spon:0.000 },
+    { d:'Mahasamund',  rev:0.6, op:2,  ip:0, vol:2,  ratio:0.00, cash:1.000, spon:0.000 },
+  ],
+  THORACIC: [
+    { d:'Korba',       rev:1.6, op:0, ip:0, vol:0, ratio:null, cash:0.000, spon:1.000 },
+    { d:'Raipur',      rev:1.6, op:0, ip:0, vol:0, ratio:null, cash:0.000, spon:1.000 },
+    { d:'Janjgir',     rev:1.6, op:0, ip:0, vol:0, ratio:null, cash:0.000, spon:1.000 },
+    { d:'Mahasamund',  rev:1.3, op:0, ip:0, vol:0, ratio:null, cash:0.000, spon:1.000 },
+    { d:'Durg',        rev:0.1, op:0, ip:0, vol:0, ratio:null, cash:1.000, spon:0.000 },
+  ]
+};
+
+// Geography at state level (for big picture districts mode)
+const DISTRICTS = [
+  { d:'Raipur',      rev:423.7, op:2594, ip:216, vol:2810, ratio:0.08, seg:'HVLC' },
+  { d:'Durg',        rev:161.9, op:561,  ip:61,  vol:622,  ratio:0.11, seg:'HVHC' },
+  { d:'Mahasamund',  rev:93.1,  op:302,  ip:27,  vol:329,  ratio:0.09, seg:'HVLC' },
+  { d:'Janjgir',     rev:74.8,  op:261,  ip:34,  vol:295,  ratio:0.13, seg:'HVHC' },
+  { d:'Kanker',      rev:64.1,  op:205,  ip:9,   vol:214,  ratio:0.04, seg:'HVLC' },
+  { d:'Dhamtari',    rev:49.4,  op:333,  ip:29,  vol:362,  ratio:0.09, seg:'HVLC' },
+  { d:'Surguja',     rev:45.6,  op:295,  ip:18,  vol:313,  ratio:0.06, seg:'HVLC' },
+  { d:'Rajnandgaon', rev:39.6,  op:126,  ip:18,  vol:144,  ratio:0.14, seg:'HVHC' },
+  { d:'Raigarh',     rev:32.5,  op:166,  ip:16,  vol:182,  ratio:0.10, seg:'HVHC' },
+  { d:'Korba',       rev:26.3,  op:85,   ip:9,   vol:94,   ratio:0.11, seg:'LVHC' },
+  { d:'Kawardha',    rev:21.1,  op:68,   ip:5,   vol:73,   ratio:0.07, seg:'LVLC' },
+  { d:'Bilaspur',    rev:20.9,  op:145,  ip:7,   vol:152,  ratio:0.05, seg:'HVLC' },
+  { d:'Dantewada',   rev:18.7,  op:117,  ip:19,  vol:136,  ratio:0.16, seg:'HVHC' },
+  { d:'Koriya',      rev:15.3,  op:115,  ip:10,  vol:125,  ratio:0.09, seg:'LVLC' },
+  { d:'Bastar',      rev:10.0,  op:74,   ip:12,  vol:86,   ratio:0.16, seg:'LVHC' },
+  { d:'Kondagaon',   rev:8.0,   op:47,   ip:7,   vol:54,   ratio:0.15, seg:'LVHC' },
+  { d:'Jashpur',     rev:5.7,   op:48,   ip:6,   vol:54,   ratio:0.13, seg:'LVHC' },
+  { d:'Bemetara',    rev:2.9,   op:11,   ip:3,   vol:14,   ratio:0.27, seg:'LVHC' },
+  { d:'Balod',       rev:0.6,   op:6,    ip:0,   vol:6,    ratio:0.00, seg:'LVLC' },
+  { d:'Gariaband',   rev:0.3,   op:11,   ip:0,   vol:11,   ratio:0.00, seg:'LVLC' },
+  { d:'Surajpur',    rev:0.1,   op:6,    ip:0,   vol:6,    ratio:0.00, seg:'LVLC' },
+  { d:'Balrampur',   rev:0.0,   op:1,    ip:0,   vol:1,    ratio:0.00, seg:'LVLC' }
+];
+
+// ========== LOGIC ==========
+// Populate department dropdown
+const deptSel = document.getElementById('deptSelect');
+DEPARTMENTS.forEach((d, i) => {
+  const opt = document.createElement('option');
+  opt.value = d.key;
+  opt.textContent = d.name;
+  deptSel.appendChild(opt);
+});
+
+function getSegLabel(seg){
+  return {HVHC:'Growth Engine', LVHC:'Hidden Gem', HVLC:'Biggest Leakage', LVLC:'Minimal', DATA:'Data Gap'}[seg];
+}
+
+// Plot dept bubbles into mini 2x2
+function renderDeptMini(activeKey) {
+  const layer = document.getElementById('deptBubbles');
+  layer.innerHTML = '';
+  // Use fixed thresholds - vol 100, ratio 0.15 for mini view
+  const VT = 100, RT = 0.15;
+  // Find maxes for positioning
+  const maxVol = 260, maxRatio = 0.60;
+  DEPARTMENTS.forEach(d => {
+    if (d.seg === 'DATA') return;
+    const xPct = Math.min(d.vol / maxVol, 0.95) * 100;
+    const yPct = Math.min((d.ratio || 0) / maxRatio, 0.95) * 100;
+    const size = Math.max(8, Math.min(22, 6 + Math.sqrt(d.rev) * 1.8));
+    const bubble = document.createElement('div');
+    bubble.className = 'quad-bubble' + (d.key === activeKey ? ' selected' : '');
+    bubble.style.left = xPct + '%';
+    bubble.style.bottom = yPct + '%';
+    bubble.style.width = bubble.style.height = size + 'px';
+    const color = {HVHC:'var(--green)', LVHC:'var(--red)', HVLC:'var(--red-deep)', LVLC:'var(--muted-2)'}[d.seg];
+    bubble.style.background = color;
+    bubble.style.opacity = d.key === activeKey ? '1' : '0.55';
+    layer.appendChild(bubble);
+    if (d.key === activeKey) {
+      const lbl = document.createElement('div');
+      lbl.className = 'quad-bubble-label';
+      lbl.style.left = xPct + '%';
+      lbl.style.bottom = `calc(${yPct}% + ${size/2}px)`;
+      lbl.textContent = d.name;
+      layer.appendChild(lbl);
+    }
+  });
+}
+
+// Render department info panel
+function renderDeptInfo(key) {
+  const d = DEPARTMENTS.find(x => x.key === key);
+  document.getElementById('deptName').textContent = d.name;
+  const badge = document.getElementById('deptBadge');
+  badge.className = 'info-segment-badge badge-' + (d.seg === 'DATA' ? 'LVLC' : d.seg);
+  badge.textContent = d.seg === 'DATA' ? 'Data Gap' : getSegLabel(d.seg);
+  document.getElementById('deptRev').innerHTML = `₹${d.rev}<span style="font-size:16px;color:var(--muted);font-weight:400;">L</span>`;
+  document.getElementById('deptVol').textContent = d.vol || '—';
+  document.getElementById('deptRatio').textContent = d.ratio === null ? '—' : d.ratio.toFixed(2);
+  document.getElementById('deptDirective').textContent = d.directive;
+
+  // Highlight the quadrant
+  document.querySelectorAll('.quad-cell').forEach(c => c.classList.remove('active'));
+  if (d.seg !== 'DATA') {
+    document.querySelector(`.quad-cell[data-seg="${d.seg}"]`).classList.add('active');
+  }
+
+  renderDeptMini(key);
+
+  document.getElementById('rankDept').textContent = d.name;
+  renderRanking(key, currentMetric);
+}
+
+// Ranking
+let currentMetric = 'revenue';
+function renderRanking(deptKey, metric) {
+  const grid = document.getElementById('rankingGrid');
+  const rows = DEPT_DISTRICTS[deptKey] || [];
+  // sort
+  const sortKey = {revenue:'rev', volume:'vol', ratio:'ratio'}[metric];
+  const sorted = [...rows].sort((a,b) => {
+    const va = a[sortKey] === null ? -Infinity : a[sortKey];
+    const vb = b[sortKey] === null ? -Infinity : b[sortKey];
+    return vb - va;
+  });
+  const max = Math.max(...sorted.map(r => r[sortKey] || 0), 0.01);
+
+  grid.innerHTML = `
+    <div class="ranking-row header">
+      <div>Rank</div>
+      <div>District</div>
+      <div>${metric === 'revenue' ? 'Revenue' : metric === 'volume' ? 'Volume' : 'Conversion'}</div>
+      <div class="col-bar">Scale</div>
+      <div class="col-split">Cash vs Sponsorship split</div>
+    </div>
+  `;
+  sorted.forEach((r, i) => {
+    const val = r[sortKey];
+    const barPct = val && max > 0 ? (val / max * 100) : 0;
+    const top3 = i < 3;
+    let displayVal = '';
+    if (metric === 'revenue') displayVal = `₹${(val || 0).toFixed(1)}<span class="sub">L</span>`;
+    else if (metric === 'volume') displayVal = `${val || 0}<span class="sub">pts</span>`;
+    else displayVal = val === null ? '—' : `${(val * 100).toFixed(0)}<span class="sub">%</span>`;
+
+    let splitHtml = '';
+    if (r.cash === null || r.cash === undefined) {
+      splitHtml = `<div class="split-bar"><div class="split-na">No payer data</div></div>`;
+    } else {
+      const cp = Math.round(r.cash * 100);
+      const sp = 100 - cp;
+      splitHtml = `<div class="split-bar">
+        ${cp > 0 ? `<div class="split-cash" style="width:${cp}%;">${cp >= 12 ? cp+'%' : ''}</div>` : ''}
+        ${sp > 0 ? `<div class="split-sponsor" style="width:${sp}%;">${sp >= 12 ? sp+'%' : ''}</div>` : ''}
+      </div>`;
+    }
+
+    grid.insertAdjacentHTML('beforeend', `
+      <div class="ranking-row fadein">
+        <div class="rank-pos ${top3 ? 'top3' : ''}">${i+1}</div>
+        <div class="rank-district">${r.d}</div>
+        <div class="rank-metric">${displayVal}</div>
+        <div class="col-bar">
+          <div class="rank-bar-wrap"><div class="rank-bar ${top3 ? 'top3' : ''}" style="width:${Math.max(barPct,1)}%"></div></div>
+        </div>
+        <div class="col-split">${splitHtml}</div>
+      </div>
+    `);
+  });
+}
+
+// Metric toggles
+document.querySelectorAll('.seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMetric = btn.dataset.metric;
+    renderRanking(deptSel.value, currentMetric);
+  });
+});
+
+// Dept selector
+deptSel.addEventListener('change', e => renderDeptInfo(e.target.value));
+
+// ========== BIG PICTURE CHART ==========
+let bigpicMode = 'dept';
+const tooltip = document.getElementById('tooltip');
+
+function renderBigPic() {
+  const chart = document.getElementById('bigpicChart');
+  // remove previous dots and labels but keep quadrant labels
+  chart.querySelectorAll('.bp-dot, .bp-dot-label, .bp-tick, .bp-threshold-line').forEach(e => e.remove());
+
+  const data = bigpicMode === 'dept' ? DEPARTMENTS.filter(d => d.seg !== 'DATA') : DISTRICTS;
+  const padL = 40, padR = 40, padT = 50, padB = 50;
+  const cw = chart.clientWidth - padL - padR;
+  const ch = chart.clientHeight - padT - padB;
+
+  // Axes: log-scale volume for districts (Raipur outlier), linear for depts
+  const useLog = bigpicMode === 'geo';
+  const vols = data.map(d => d.vol);
+  const ratios = data.map(d => d.ratio || 0);
+  const maxVol = Math.max(...vols);
+  const maxRatio = Math.max(...ratios);
+
+  const volMin = useLog ? 1 : 0;
+  const volMax = useLog ? Math.ceil(maxVol * 1.1) : Math.ceil(maxVol / 50) * 50 + 20;
+  const rMax = Math.max(0.35, Math.ceil(maxRatio * 10) / 10 + 0.05);
+
+  const VT = useLog ? 100 : 100;     // volume threshold
+  const RT = 0.10;  // ratio threshold for geo, but for dept we use 0.18
+
+  function xScale(v) {
+    if (useLog) {
+      return padL + (Math.log10(Math.max(v, 1)) / Math.log10(volMax)) * cw;
+    }
+    return padL + (v / volMax) * cw;
+  }
+  function yScale(r) {
+    return padT + ch - ((r || 0) / rMax) * ch;
+  }
+
+  // Threshold lines
+  const xt = xScale(useLog ? 100 : 85);
+  const yt = yScale(useLog ? 0.10 : 0.18);
+  const vline = document.createElement('div');
+  vline.className = 'bp-threshold-line vert';
+  vline.style.left = xt + 'px';
+  chart.appendChild(vline);
+  const hline = document.createElement('div');
+  hline.className = 'bp-threshold-line horz';
+  hline.style.top = yt + 'px';
+  chart.appendChild(hline);
+
+  // Axis ticks
+  if (useLog) {
+    [10, 30, 100, 300, 1000, 3000].forEach(v => {
+      if (v > volMax) return;
+      const x = xScale(v);
+      const tk = document.createElement('div');
+      tk.className = 'bp-tick';
+      tk.style.left = x + 'px';
+      tk.style.bottom = '18px';
+      tk.style.transform = 'translateX(-50%)';
+      tk.textContent = v;
+      chart.appendChild(tk);
+    });
+  } else {
+    [0, 50, 100, 150, 200, 250].forEach(v => {
+      if (v > volMax) return;
+      const x = xScale(v);
+      const tk = document.createElement('div');
+      tk.className = 'bp-tick';
+      tk.style.left = x + 'px';
+      tk.style.bottom = '18px';
+      tk.style.transform = 'translateX(-50%)';
+      tk.textContent = v;
+      chart.appendChild(tk);
+    });
+  }
+  // Y-ticks
+  const ySteps = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6];
+  ySteps.forEach(r => {
+    if (r > rMax + 0.01) return;
+    const y = yScale(r);
+    const tk = document.createElement('div');
+    tk.className = 'bp-tick';
+    tk.style.left = '10px';
+    tk.style.top = (y - 6) + 'px';
+    tk.textContent = Math.round(r*100) + '%';
+    chart.appendChild(tk);
+  });
+
+  // Dots
+  const maxRev = Math.max(...data.map(d => d.rev));
+  data.forEach((d, i) => {
+    const x = xScale(d.vol);
+    const y = yScale(d.ratio);
+    const size = Math.max(12, Math.min(64, 10 + Math.sqrt(d.rev / maxRev) * 50));
+
+    const dot = document.createElement('div');
+    dot.className = 'bp-dot';
+    dot.style.left = x + 'px';
+    dot.style.top = y + 'px';
+    dot.style.width = dot.style.height = size + 'px';
+    const segMap = {HVHC:'var(--green)', LVHC:'var(--red)', HVLC:'var(--red-deep)', LVLC:'var(--muted-2)'};
+    dot.style.background = segMap[d.seg] || 'var(--blue)';
+    dot.style.opacity = '0.78';
+    dot.style.border = '2px solid var(--white)';
+    dot.style.boxShadow = 'var(--shadow-sm)';
+    dot.style.animationDelay = (i * 30) + 'ms';
+    dot.classList.add('fadein');
+
+    const name = d.name || d.d;
+    const rev = d.rev, vol = d.vol, rat = d.ratio;
+
+    dot.addEventListener('mouseenter', e => {
+      tooltip.innerHTML = `
+        <div class="tooltip-name">${name}</div>
+        <div class="tooltip-row"><span>Revenue</span><span>₹${rev.toFixed(1)}L</span></div>
+        <div class="tooltip-row"><span>Volume</span><span>${vol}</span></div>
+        <div class="tooltip-row"><span>Conversion</span><span>${rat === null ? '—' : (rat*100).toFixed(0)+'%'}</span></div>
+        <div class="tooltip-row"><span>Segment</span><span>${getSegLabel(d.seg)}</span></div>
+      `;
+      tooltip.classList.add('show');
+    });
+    dot.addEventListener('mousemove', e => {
+      const rect = chart.getBoundingClientRect();
+      tooltip.style.left = (e.clientX - rect.left + 14) + 'px';
+      tooltip.style.top  = (e.clientY - rect.top + 14 + chart.offsetTop) + 'px';
+    });
+    dot.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+    chart.appendChild(dot);
+
+    // Label
+    const lbl = document.createElement('div');
+    lbl.className = 'bp-dot-label';
+    lbl.style.left = x + 'px';
+    lbl.style.top = (y - size/2) + 'px';
+    lbl.textContent = name;
+    chart.appendChild(lbl);
+  });
+}
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    bigpicMode = btn.dataset.mode;
+    renderBigPic();
+  });
+});
+
+// ========== INIT ==========
+window.addEventListener('load', () => {
+  renderDeptInfo('CARDIAC');
+  renderBigPic();
+});
+window.addEventListener('resize', () => renderBigPic());
+</script>
+</body>
+</html>
